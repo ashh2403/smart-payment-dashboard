@@ -3,12 +3,6 @@
 **PayPulse** — a fintech-style web dashboard to analyze and monitor digital payment transactions
 (UPI, Cards, Digital Wallets, Online Banking).
 
-| | |
-|---|---|
-| Course | Professional Training I — B.E. Computer Science and Engineering |
-| Institution | Sathyabama Institute of Science and Technology, Chennai |
-| Project students | S. Lajithan (44110407), M. Larun Nishan (44110412) |
-| Guide | Dr. S. Pothumani, M.E., Ph.D., Associate Professor, CSE |
 
 Data is stored in **Supabase** (PostgreSQL + login). Each user sees only their own transactions,
 loaded from CSV exports (bank statements, Razorpay / Paytm / PhonePe Business) or added manually.

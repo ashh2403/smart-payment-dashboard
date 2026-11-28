@@ -3,7 +3,6 @@
 **PayPulse** — a fintech-style web dashboard to analyze and monitor digital payment transactions
 (UPI, Cards, Digital Wallets, Online Banking).
 
-
 Data is stored in **Supabase** (PostgreSQL + login). Each user sees only their own transactions,
 loaded from CSV exports (bank statements, Razorpay / Paytm / PhonePe Business) or added manually.
 Alerts are rule-based prompts for review, not a fraud verdict.
@@ -63,7 +62,7 @@ npm run preview   # serve the production build locally
 
 | Route | Page | What it does |
 |---|---|---|
-| `/` | Landing | Hero with live preview, features, objectives, modules, tech stack, team, contact |
+| `/` | Landing | Hero with live preview, features, objectives, modules, tech stack |
 | `/dashboard` | Dashboard | 6 KPIs, daily & monthly trends, success vs failed, method distribution, status overview, recent activity |
 | `/transactions` | Transactions | Search by ID, filter by method/status/date, sortable columns, pagination, details modal, CSV export |
 | `/analytics` | Analytics | Volume & value trends, moving average, method performance, success/failure rates, period comparison, hourly & weekday analysis |
@@ -72,7 +71,7 @@ npm run preview   # serve the production build locally
 | `/reports` | Reports | Summary by status / method / month, date-range filter, summary & detailed CSV, printable layout |
 | `/import` | Import Data | CSV upload with automatic column matching and preview, manual entry form, delete all data |
 | `/settings` | Settings | Profile, password change, dashboard preferences, data-pipeline (processing) status |
-| `/about` | About | Abstract, introduction, objectives, architecture, modules, results, conclusion, team |
+| `/about` | About | Abstract, introduction, objectives, architecture, modules, results, conclusion |
 
 The **date-range and payment-method filter is shared**: change it on any page and every KPI, chart and table updates consistently.
 
@@ -100,7 +99,7 @@ smart-payment-dashboard/
     ├── index.css               # Tailwind + component classes + print styles
     ├── types/index.ts          # domain types
     ├── lib/supabase.ts         # Supabase client (reads .env.local)
-    ├── data/projectInfo.ts     # abstract, objectives, modules, team
+    ├── data/projectInfo.ts     # abstract, objectives, modules
     ├── services/
     │   ├── transactionService.ts  # data-access layer (Supabase queries)
     │   └── dataProcessing.ts      # Data Processing module

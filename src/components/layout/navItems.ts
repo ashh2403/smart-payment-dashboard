@@ -16,5 +16,5 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/reports', label: 'Reports', icon: FileText, description: 'Summary reports, CSV and print' },
   { to: '/import', label: 'Import Data', icon: UploadCloud, description: 'Upload CSV exports or add transactions' },
   { to: '/settings', label: 'Settings', icon: Settings, description: 'Profile, password and preferences' },
-  { to: '/about', label: 'About Project', icon: Info, description: 'Abstract, modules and team' },
+  { to: '/about', label: 'About Project', icon: Info, description: 'Abstract, objectives and modules' },
 ];

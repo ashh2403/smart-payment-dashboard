@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, Layers, Lightbulb, Target, Trophy, UserRound } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Layers, Lightbulb, Target, Trophy } from 'lucide-react';
 import { Fragment } from 'react';
 import PageHeader from '../components/ui/PageHeader';
 import Card from '../components/ui/Card';
@@ -9,25 +9,12 @@ const FLOW = ['Payment sources (UPI · Cards · Wallets · Net Banking)', 'Data 
 export default function About() {
   return (
     <>
-      <PageHeader title="About the Project" description={`${PROJECT.course} · ${PROJECT.department}`} />
+      <PageHeader title="About the Project" description="Abstract, objectives, architecture and modules" />
 
       <div className="card mb-4 overflow-hidden">
         <div className="bg-gradient-to-br from-navy-900 via-navy-800 to-blue-900 p-6 text-white sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{PROJECT.institution}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{PROJECT.shortName}</p>
           <h2 className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight sm:text-3xl">{PROJECT.title}</h2>
-          <p className="mt-2 text-sm text-slate-300">{PROJECT.school} · {PROJECT.department}</p>
-        </div>
-        <div className="grid gap-4 p-6 sm:grid-cols-3">
-          {PROJECT.students.map((s) => (
-            <div key={s.regNo} className="flex items-center gap-3 rounded-xl bg-slate-50 p-4">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-cyan-100 text-cyan-700"><UserRound className="h-5 w-5" /></span>
-              <div><p className="font-bold text-slate-900">{s.name}</p><p className="text-xs text-slate-500">Project Student · Reg. No. {s.regNo}</p></div>
-            </div>
-          ))}
-          <div className="flex items-center gap-3 rounded-xl bg-blue-50 p-4">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-100 text-blue-700"><GraduationCap className="h-5 w-5" /></span>
-            <div><p className="font-bold text-slate-900">{PROJECT.guide.name}</p><p className="text-xs text-slate-500">Guide · {PROJECT.guide.qualification}, {PROJECT.guide.designation}</p></div>
-          </div>
         </div>
       </div>
 

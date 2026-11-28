@@ -82,7 +82,6 @@ export default function Reports() {
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Transaction Summary Report</p>
               <h2 className="mt-1 text-xl font-extrabold text-navy-900 sm:text-2xl">{PROJECT.title}</h2>
-              <p className="mt-1 text-sm text-slate-500">{PROJECT.department} · {PROJECT.institution}</p>
             </div>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs sm:text-right">
               <dt className="text-slate-400">Period</dt><dd className="font-semibold">{formatDate(filters.from)} – {formatDate(filters.to)}</dd>
@@ -197,8 +196,8 @@ export default function Reports() {
           </section>
 
           <footer className="mt-10 flex justify-between border-t border-slate-200 pt-4 text-[11px] text-slate-400">
-            <span>{PROJECT.course} · {PROJECT.institution}</span>
-            <span>Guide: {PROJECT.guide.name}</span>
+            <span>{PROJECT.shortName} · {PROJECT.title}</span>
+            <span>Generated {formatDateTime(generatedAt)}</span>
           </footer>
         </article>
       )}

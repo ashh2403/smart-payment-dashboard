@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Smart Digital Payment Transaction Analytics and Monitoring Dashboard - Professional Training I project, CSE, Sathyabama Institute of Science and Technology",
+  "description": "Smart Digital Payment Transaction Analytics and Monitoring Dashboard",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,22 +1,6 @@
-// Project content taken from the Professional Training I presentation.
-
 export const PROJECT = {
   title: 'Smart Digital Payment Transaction Analytics and Monitoring Dashboard',
   shortName: 'PayPulse',
-  course: 'Professional Training I',
-  department: 'Department of Computer Science and Engineering',
-  school: 'School of Computing',
-  institution: 'Sathyabama Institute of Science and Technology',
-  address: 'Jeppiaar Nagar, Rajiv Gandhi Salai, Chennai – 600 119, Tamil Nadu',
-  students: [
-    { name: 'S. Lajithan', regNo: '44110407' },
-    { name: 'M. Larun Nishan', regNo: '44110412' },
-  ],
-  guide: {
-    name: 'Dr. S. Pothumani',
-    qualification: 'M.E., Ph.D.',
-    designation: 'Associate Professor, CSE',
-  },
 };
 
 export const ABSTRACT =

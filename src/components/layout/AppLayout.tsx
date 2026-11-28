@@ -57,7 +57,7 @@ export default function AppLayout() {
             )}
           </main>
           <footer className="no-print border-t border-slate-200/70 px-4 py-5 text-center text-xs text-slate-500 sm:px-8">
-            Smart Digital Payment Transaction Analytics and Monitoring Dashboard · Dept. of CSE, Sathyabama Institute of Science and Technology
+            Smart Digital Payment Transaction Analytics and Monitoring Dashboard
           </footer>
         </div>
       </div>

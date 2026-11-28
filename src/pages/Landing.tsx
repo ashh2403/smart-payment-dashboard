@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Area, AreaChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts';
 import {
-  ArrowRight, BarChart3, Bell, Building2, CheckCircle2, Database, FileDown, Filter, GraduationCap, LayoutDashboard,
-  MapPin, Menu, ShieldCheck, Sparkles, UserRound, Workflow, X,
+  ArrowRight, BarChart3, Bell, CheckCircle2, Database, FileDown, Filter, LayoutDashboard,
+  Menu, ShieldCheck, Sparkles, Workflow, X,
 } from 'lucide-react';
 import Logo from '../components/layout/Logo';
 import ChartTooltip from '../components/charts/ChartTooltip';
@@ -25,7 +25,6 @@ const NAV = [
   { href: '#objectives', label: 'Objectives' },
   { href: '#modules', label: 'Modules' },
   { href: '#tech', label: 'Tech stack' },
-  { href: '#team', label: 'Team' },
 ];
 
 export default function Landing() {
@@ -50,7 +49,6 @@ export default function Landing() {
           <a href="#top" aria-label="Back to top"><Logo /></a>
           <nav className="hidden items-center gap-7 text-sm text-slate-300 md:flex" aria-label="Sections">
             {NAV.map((n) => <a key={n.href} href={n.href} className="hover:text-cyan-300">{n.label}</a>)}
-            <a href="#contact" className="hover:text-cyan-300">Contact</a>
           </nav>
           <div className="flex items-center gap-2">
             <Link to="/dashboard" className="btn-primary hidden sm:inline-flex">Explore Dashboard <ArrowRight className="h-4 w-4" /></Link>
@@ -61,7 +59,7 @@ export default function Landing() {
         </div>
         {menu && (
           <nav className="border-t border-white/5 px-4 pb-4 md:hidden" aria-label="Mobile sections">
-            {[...NAV, { href: '#contact', label: 'Contact' }].map((n) => (
+            {NAV.map((n) => (
               <a key={n.href} href={n.href} onClick={() => setMenu(false)} className="block rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5">{n.label}</a>
             ))}
             <Link to="/dashboard" className="btn-primary mt-2 w-full">Explore Dashboard</Link>
@@ -75,7 +73,7 @@ export default function Landing() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
           <div className="animate-fadeUp">
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-              <Sparkles className="h-3.5 w-3.5" /> {PROJECT.course} · CSE · Sathyabama IST
+              <Sparkles className="h-3.5 w-3.5" /> Payment analytics · Monitoring · Reports
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl xl:text-[56px]">
               Smart Digital Payment{' '}
@@ -246,29 +244,8 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* TEAM */}
-      <section id="team" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6">
-        <SectionTitle eyebrow="About the team" title="Project team" />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {PROJECT.students.map((s) => (
-            <div key={s.regNo} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600"><UserRound className="h-7 w-7" /></span>
-              <p className="mt-4 text-lg font-bold">{s.name}</p>
-              <p className="text-sm text-slate-400">Project Student</p>
-              <p className="mt-1 font-mono text-xs text-cyan-300/80">Reg. No. {s.regNo}</p>
-            </div>
-          ))}
-          <div className="rounded-2xl border border-cyan-400/30 bg-cyan-400/[0.06] p-6 text-center">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white text-navy-900"><GraduationCap className="h-7 w-7" /></span>
-            <p className="mt-4 text-lg font-bold">{PROJECT.guide.name}</p>
-            <p className="text-sm text-slate-400">Project Guide</p>
-            <p className="mt-1 text-xs text-cyan-200/80">{PROJECT.guide.qualification} · {PROJECT.guide.designation}</p>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 p-10 text-center sm:p-14">
           <div className="grid-bg absolute inset-0 opacity-40" />
           <div className="relative">
@@ -279,23 +256,15 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* FOOTER / CONTACT */}
-      <footer id="contact" className="scroll-mt-20 border-t border-white/5 bg-navy-900">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+      {/* FOOTER */}
+      <footer className="border-t border-white/5 bg-navy-900">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
           <div className="md:col-span-2">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm text-slate-400">{PROJECT.title} — a {PROJECT.course} project of the {PROJECT.department}.</p>
+            <p className="mt-4 max-w-sm text-sm text-slate-400">{PROJECT.title}.</p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-400/10 px-3 py-1.5 text-xs text-amber-200">
               <CheckCircle2 className="h-3.5 w-3.5" /> Your data stays private to your account · no card numbers or PINs stored
             </p>
-          </div>
-          <div>
-            <p className="text-sm font-bold">Contact</p>
-            <ul className="mt-3 space-y-3 text-sm text-slate-400">
-              <li className="flex gap-2"><Building2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />{PROJECT.department}, {PROJECT.school}</li>
-              <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />{PROJECT.institution}, {PROJECT.address}</li>
-              <li className="flex gap-2"><GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />Guide: {PROJECT.guide.name}</li>
-            </ul>
           </div>
           <div>
             <p className="text-sm font-bold">Explore</p>
@@ -308,7 +277,7 @@ export default function Landing() {
           </div>
         </div>
         <div className="border-t border-white/5 py-5 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} {PROJECT.students.map((s) => s.name).join(' & ')} · {PROJECT.institution}
+          © {new Date().getFullYear()} {PROJECT.shortName}
         </div>
       </footer>
     </div>
